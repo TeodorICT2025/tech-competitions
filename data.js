@@ -11,16 +11,23 @@ const MAJORS = [
   "Business and Finance",
 ];
 
-// Majors considered STEM. Used by the "STEM only" filter (on by default).
-const STEM_MAJORS = [
-  "Computer Science",
+// Meaningful category tags used for filtering. Each tag is attached to at least one event below.
+const TAGS = [
+  "Hackathon",
+  "Competition",
+  "Conference / Expo",
+  "AI",
   "Data Science",
-  "Electrical and Systems Engineering",
-  "Mathematics",
-  "Physics",
+  "Math Modeling",
+  "Hardware",
+  "Software",
+  "Creative / Media",
+  "Social Impact",
+  "Entrepreneurship",
 ];
 
-// Competition and event records. "majors" lists the majors that may be interested in each event.
+// Competition and event records. "majors" lists the majors that may be interested in each event;
+// "tags" lists the category tags used by the tag filter.
 const COMPETITIONS = [
   {
     id: "zhihu-hackathon-s3",
@@ -28,6 +35,7 @@ const COMPETITIONS = [
     type: "AI Hackathon",
     format: "Hybrid",
     location: "Build online · Final in Shenzhen",
+    tags: ["Hackathon", "AI", "Software", "Entrepreneurship"],
     overview:
       "Young developers enter solo or in teams of up to five. Build a working AI product for knowledge discovery, interactive companions, or international markets.",
     keyDates: [
@@ -47,6 +55,7 @@ const COMPETITIONS = [
     type: "AI App Development",
     format: "Online",
     location: "Remote (finalists test on real hardware)",
+    tags: ["Hackathon", "AI", "Hardware"],
     overview:
       "Enter solo or as a team to build a Skill for an AI NAS. No device purchase is needed. Finalists can test remotely on real hardware.",
     keyDates: [
@@ -65,6 +74,7 @@ const COMPETITIONS = [
     type: "Chip Design Conference",
     format: "Hybrid",
     location: "Online or Shanghai Jiao Tong University",
+    tags: ["Conference / Expo", "Hardware", "AI"],
     overview:
       "Attend online or at Shanghai Jiao Tong University. Topics include multicore systems-on-chip, chiplets, and embedded AI.",
     keyDates: ["Conference: Dec 14–17, 2026", "Registration: open"],
@@ -79,6 +89,7 @@ const COMPETITIONS = [
     type: "AI Video Creation",
     format: "Online",
     location: "Online",
+    tags: ["AI", "Creative / Media", "Competition"],
     overview:
       "Make a 30-second to 5-minute video with at least 70% Qwen-generated content. Post it with the required hashtags and submit the link. Open to students and other creators.",
     keyDates: ["Submit by: Dec 24–26, 2026", "Results after"],
@@ -93,6 +104,7 @@ const COMPETITIONS = [
     type: "AI for Social Good",
     format: "In person",
     location: "Minhang, Shanghai",
+    tags: ["Hackathon", "AI", "Social Impact"],
     overview:
       "Build AI prototypes for elder care, accessibility, or the environment. Suited to participants in tech, product, design, and social impact.",
     keyDates: [
@@ -111,6 +123,7 @@ const COMPETITIONS = [
     type: "Programming, Electronics & AI",
     format: "In person",
     location: "Provincial rounds",
+    tags: ["Competition", "Software", "Hardware", "AI"],
     overview:
       "University students compete in software, electronics, AI, HarmonyOS app development, or digital technology innovation.",
     keyDates: [
@@ -129,6 +142,7 @@ const COMPETITIONS = [
     type: "Data Analysis & Applications",
     format: "Hybrid",
     location: "Regional; finals at Zhengzhou University",
+    tags: ["Competition", "Data Science"],
     overview:
       "University teams tackle problems set by companies or government agencies and submit their data processing, analysis, and application work.",
     keyDates: [
@@ -147,6 +161,7 @@ const COMPETITIONS = [
     type: "AI Software Innovation",
     format: "Hybrid",
     location: "National final (live presentations)",
+    tags: ["Competition", "Software", "AI"],
     overview:
       "Undergraduate and graduate teams build working software for AI-assisted learning, mobile devices, imaging, or health.",
     keyDates: [
@@ -164,6 +179,7 @@ const COMPETITIONS = [
     type: "Secondary School Math Modeling",
     format: "Online",
     location: "Online",
+    tags: ["Competition", "Math Modeling"],
     overview:
       "Separate junior and senior secondary divisions. A teacher registers each team. Students submit a modeling paper on a set or self-chosen problem.",
     keyDates: [
@@ -183,6 +199,7 @@ const COMPETITIONS = [
     type: "International Math Modeling",
     format: "Online",
     location: "Online",
+    tags: ["Competition", "Math Modeling", "Data Science"],
     overview:
       "Teams of up to three from the same school are eligible at undergraduate level or below. An adviser registers the team, which submits its paper online.",
     keyDates: [
@@ -201,6 +218,7 @@ const COMPETITIONS = [
     type: "Youth Tech Entrepreneurship",
     format: "Online",
     location: "Online",
+    tags: ["Entrepreneurship", "AI", "Software", "Social Impact"],
     overview:
       "Participants aged 8–18 work in teams to build an app or AI prototype for a community problem. Girls and Mixed tracks are available.",
     keyDates: [
@@ -219,6 +237,7 @@ const COMPETITIONS = [
     type: "Semiconductor Trade Show",
     format: "In person",
     location: "Shanghai New International Expo Centre",
+    tags: ["Conference / Expo", "Hardware"],
     overview:
       "Explore semiconductor manufacturing equipment, materials, and supply chain exhibitors at the Shanghai New International Expo Centre.",
     keyDates: [

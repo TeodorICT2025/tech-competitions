@@ -20,14 +20,11 @@
   <section class="filters" aria-label="Filters">
     <div class="wrap">
       <div class="filter-group">
-        <div class="filter-head">
-          <span class="filter-label">Filter by university major</span>
-          <label class="stem-toggle" title="Show only STEM majors">
-            <input type="checkbox" id="stem-only" checked />
-            <span class="track"><span class="thumb"></span></span>
-            <span class="stem-label">STEM only</span>
-          </label>
-        </div>
+        <span class="filter-label">Filter by tag</span>
+        <div class="chips" id="tag-chips" role="group" aria-label="Filter by tag"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Filter by university major</span>
         <div class="chips" id="major-chips" role="group" aria-label="Filter by major"></div>
       </div>
       <div class="filter-row">

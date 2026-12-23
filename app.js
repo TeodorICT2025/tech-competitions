@@ -2,16 +2,16 @@
   "use strict";
 
   const state = {
+    tags: new Set(),
     majors: new Set(),
     type: "all",
     query: "",
-    stemOnly: true,
   };
 
+  const tagChips = document.getElementById("tag-chips");
   const majorChips = document.getElementById("major-chips");
   const typeSelect = document.getElementById("type-select");
   const searchInput = document.getElementById("search");
-  const stemToggle = document.getElementById("stem-only");
   const cards = document.getElementById("cards");
   const empty = document.getElementById("empty");
   const count = document.getElementById("count");
@@ -22,30 +22,22 @@
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
     );
 
-  const visibleMajors = () => (state.stemOnly ? STEM_MAJORS : MAJORS);
-
-  function renderMajorChips() {
-    majorChips.innerHTML = "";
+  function buildChips(container, list, kind, allLabel) {
+    container.innerHTML = "";
     const all = document.createElement("button");
     all.type = "button";
     all.className = "chip";
-    all.dataset.major = "all";
-    all.textContent = "All majors";
-    majorChips.appendChild(all);
+    all.dataset[kind] = "all";
+    all.textContent = allLabel;
+    container.appendChild(all);
 
-    for (const m of visibleMajors()) {
+    for (const item of list) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
-      b.dataset.major = m;
-      b.textContent = m;
-      if (STEM_MAJORS.includes(m)) {
-        const pill = document.createElement("span");
-        pill.className = "stem-pill";
-        pill.textContent = "STEM";
-        b.appendChild(pill);
-      }
-      majorChips.appendChild(b);
+      b.dataset[kind] = item;
+      b.textContent = item;
+      container.appendChild(b);
     }
   }
 
@@ -65,6 +57,9 @@
   }
 
   function matches(c) {
+    if (state.tags.size > 0 && !c.tags.some((t) => state.tags.has(t))) {
+      return false;
+    }
     if (state.majors.size > 0 && !c.majors.some((m) => state.majors.has(m))) {
       return false;
     }
@@ -73,7 +68,10 @@
     }
     if (state.query) {
       const q = state.query.toLowerCase();
-      const hay = (c.title + " " + c.overview + " " + c.type + " " + c.majors.join(" ")).toLowerCase();
+      const hay = (
+        c.title + " " + c.overview + " " + c.type + " " +
+        c.majors.join(" ") + " " + c.tags.join(" ")
+      ).toLowerCase();
       if (!hay.includes(q)) {
         return false;
       }
@@ -82,13 +80,12 @@
   }
 
   function cardHTML(c) {
-    const shownMajors = state.stemOnly
-      ? c.majors.filter((m) => STEM_MAJORS.includes(m))
-      : c.majors;
-    const majorTags = shownMajors
+    const catTags = c.tags
+      .map((t) => `<button type="button" class="ctag" data-tag="${esc(t)}">${esc(t)}</button>`)
+      .join("");
+    const majorTags = c.majors
       .map((m) => `<button type="button" class="tag" data-major="${esc(m)}">${esc(m)}</button>`)
       .join("");
-    const isStem = c.majors.some((m) => STEM_MAJORS.includes(m));
     const dates = c.keyDates.map((d) => `<li>${esc(d)}</li>`).join("");
     const info = c.moreInfo.map((i) => `<span class="src">${esc(i)}</span>`).join(" · ");
 
@@ -99,7 +96,6 @@
           <div class="badges">
             <span class="badge badge-type">${esc(c.type)}</span>
             ${c.format ? `<span class="badge badge-format">${esc(c.format)}</span>` : ""}
-            ${isStem ? `<span class="badge badge-stem">STEM</span>` : ""}
           </div>
         </header>
         ${c.location ? `<p class="loc">📍 ${esc(c.location)}</p>` : ""}
@@ -116,11 +112,21 @@
           </div>
         </div>
         <footer class="card-foot">
+          <span class="majors-label">Tags</span>
+          <div class="tags">${catTags}</div>
           <span class="majors-label">Relevant majors</span>
           <div class="tags">${majorTags}</div>
           ${c.note ? `<span class="note-sm">${esc(c.note)}</span>` : ""}
         </footer>
       </li>`;
+  }
+
+  function syncChips(container, kind, set) {
+    [...container.querySelectorAll(".chip")].forEach((b) => {
+      const active = b.dataset[kind] === "all" ? set.size === 0 : set.has(b.dataset[kind]);
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
   }
 
   function render() {
@@ -132,47 +138,47 @@
         ? `Showing all ${COMPETITIONS.length} events`
         : `Showing ${list.length} of ${COMPETITIONS.length} events`;
 
-    [...majorChips.querySelectorAll(".chip")].forEach((b) => {
-      const active =
-        b.dataset.major === "all"
-          ? state.majors.size === 0
-          : state.majors.has(b.dataset.major);
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-pressed", String(active));
-    });
+    syncChips(tagChips, "tag", state.tags);
+    syncChips(majorChips, "major", state.majors);
   }
 
-  function toggleMajor(m) {
-    if (m === "all") {
-      state.majors.clear();
-    } else if (state.majors.has(m)) {
-      state.majors.delete(m);
+  function toggleFilter(kind, value) {
+    const set = kind === "tag" ? state.tags : state.majors;
+    if (value === "all") {
+      set.clear();
+    } else if (set.has(value)) {
+      set.delete(value);
     } else {
-      state.majors.add(m);
+      set.add(value);
     }
     render();
   }
 
   function resetAll() {
+    state.tags.clear();
     state.majors.clear();
     state.type = "all";
     state.query = "";
-    state.stemOnly = true;
-    stemToggle.checked = true;
     typeSelect.value = "all";
     searchInput.value = "";
-    renderMajorChips();
     render();
   }
 
+  tagChips.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-tag]");
+    if (b) toggleFilter("tag", b.dataset.tag);
+  });
+
   majorChips.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-major]");
-    if (b) toggleMajor(b.dataset.major);
+    if (b) toggleFilter("major", b.dataset.major);
   });
 
   cards.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-major]");
-    if (b) toggleMajor(b.dataset.major);
+    const t = e.target.closest("button[data-tag]");
+    const m = e.target.closest("button[data-major]");
+    if (t) toggleFilter("tag", t.dataset.tag);
+    else if (m) toggleFilter("major", m.dataset.major);
   });
 
   typeSelect.addEventListener("change", () => {
@@ -185,20 +191,10 @@
     render();
   });
 
-  stemToggle.addEventListener("change", () => {
-    state.stemOnly = stemToggle.checked;
-    if (state.stemOnly) {
-      for (const m of [...state.majors]) {
-        if (!STEM_MAJORS.includes(m)) state.majors.delete(m);
-      }
-    }
-    renderMajorChips();
-    render();
-  });
-
   resetBtn.addEventListener("click", resetAll);
 
-  renderMajorChips();
+  buildChips(tagChips, TAGS, "tag", "All tags");
+  buildChips(majorChips, MAJORS, "major", "All majors");
   renderTypes();
   render();
 })();
