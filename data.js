@@ -1,0 +1,224 @@
+// University majors used for filtering (NYU Shanghai majors referenced in the source).
+const MAJORS = [
+  "Computer Science",
+  "Data Science",
+  "Electrical and Systems Engineering",
+  "Interactive Media Arts",
+  "Interactive Media and Business",
+  "Economics",
+  "Mathematics",
+  "Physics",
+  "Business and Finance",
+];
+
+// Competition and event records. "majors" lists the majors that may be interested in each event.
+const COMPETITIONS = [
+  {
+    id: "zhihu-hackathon-s3",
+    title: "Zhihu Hackathon S3: Greater Bay Area AI Hackathon",
+    type: "AI Hackathon",
+    format: "Hybrid",
+    location: "Build online · Final in Shenzhen",
+    overview:
+      "Young developers enter solo or in teams of up to five. Build a working AI product for knowledge discovery, interactive companions, or international markets.",
+    keyDates: [
+      "Registration closes: Dec 4, 2026, 23:59",
+      "Hackathon: Dec 5, 10:00 – Dec 7, 10:00",
+      "Submit online: Dec 19",
+      "Final: Shenzhen",
+    ],
+    recognition:
+      "Zhihu lists a ¥120,000 prize pool. Standout projects may be considered for incubation.",
+    moreInfo: ["Event website", "Schedule and entry"],
+    majors: ["Data Science", "Computer Science", "Interactive Media and Business"],
+  },
+  {
+    id: "ugreen-ai-nas-hackathon",
+    title: "UGREEN AI NAS Hackathon",
+    type: "AI App Development",
+    format: "Online",
+    location: "Remote (finalists test on real hardware)",
+    overview:
+      "Enter solo or as a team to build a Skill for an AI NAS. No device purchase is needed. Finalists can test remotely on real hardware.",
+    keyDates: [
+      "Register from: Dec 7, 2026",
+      "Register & submit by: Jan 9, 2027",
+      "Results after",
+    ],
+    recognition:
+      "Organized by UGREEN in partnership with Seagate. ¥34,000 cash prize pool and hands-on hardware testing.",
+    moreInfo: ["Event website"],
+    majors: ["Computer Science", "Electrical and Systems Engineering", "Data Science"],
+  },
+  {
+    id: "ieee-mcsoc-2026",
+    title: "IEEE MCSoC 2026",
+    type: "Chip Design Conference",
+    format: "Hybrid",
+    location: "Online or Shanghai Jiao Tong University",
+    overview:
+      "Attend online or at Shanghai Jiao Tong University. Topics include multicore systems-on-chip, chiplets, and embedded AI.",
+    keyDates: ["Conference: Dec 14–17, 2026", "Registration: open"],
+    recognition:
+      "The 19th IEEE symposium features academic and industry keynotes and networking for chip and embedded systems specialists.",
+    moreInfo: ["Conference and registration"],
+    majors: ["Electrical and Systems Engineering", "Computer Science"],
+  },
+  {
+    id: "qwen-aigc-track",
+    title: "Qwen AI Creation Contest: AIGC Track",
+    type: "AI Video Creation",
+    format: "Online",
+    location: "Online",
+    overview:
+      "Make a 30-second to 5-minute video with at least 70% Qwen-generated content. Post it with the required hashtags and submit the link. Open to students and other creators.",
+    keyDates: ["Submit by: Dec 24–26, 2026", "Results after"],
+    recognition:
+      "The published rules summary reports a ¥185,000 cash prize pool for this track.",
+    moreInfo: ["Official entry", "Published rules summary"],
+    majors: ["Interactive Media Arts", "Interactive Media and Business", "Computer Science"],
+  },
+  {
+    id: "ai-for-good-fall",
+    title: "2026 AI For Good Hackathon: Fall Edition",
+    type: "AI for Social Good",
+    format: "In person",
+    location: "Minhang, Shanghai",
+    overview:
+      "Build AI prototypes for elder care, accessibility, or the environment. Suited to participants in tech, product, design, and social impact.",
+    keyDates: [
+      "Registration deadline: unconfirmed (Dec 12 or Dec 15, 08:00)",
+      "Event: Dec 18–20, 2026",
+      "Location: Minhang, Shanghai",
+    ],
+    recognition:
+      "Organized by NPI. Public listings report a top team prize of ¥10,000 and opportunities for project follow-up.",
+    moreInfo: ["Organizer's program", "Entry form (WeChat)", "Event listing"],
+    majors: ["Data Science", "Computer Science", "Interactive Media and Business"],
+  },
+  {
+    id: "lanqiao-cup-18th",
+    title: "18th Lanqiao Cup National Collegiate Software and IT Competition",
+    type: "Programming, Electronics & AI",
+    format: "In person",
+    location: "Provincial rounds",
+    overview:
+      "University students compete in software, electronics, AI, HarmonyOS app development, or digital technology innovation.",
+    keyDates: [
+      "Main tech tracks registration closes: Apr 2027",
+      "Provincial rounds: Apr 26, 14:00",
+      "Digital Technology Innovation: register & submit",
+    ],
+    recognition:
+      "National collegiate competition with provincial and national awards. A chance to demonstrate algorithmic, engineering, or app development skills.",
+    moreInfo: ["Competition website", "Registration notice"],
+    majors: ["Computer Science", "Electrical and Systems Engineering", "Data Science"],
+  },
+  {
+    id: "data-elements-4th",
+    title: "4th Collegiate Data Elements Skills Competition",
+    type: "Data Analysis & Applications",
+    format: "Hybrid",
+    location: "Regional; finals at Zhengzhou University",
+    overview:
+      "University teams tackle problems set by companies or government agencies and submit their data processing, analysis, and application work.",
+    keyDates: [
+      "Listed date: Dec 31, 2026",
+      "Register by: Apr 15, 2027",
+      "Regional judging complete",
+    ],
+    recognition:
+      "Organized by the National Data Engineering Teaching Alliance, with finals hosted by Zhengzhou University. Free entry, with regional and national judging.",
+    moreInfo: ["Event and entry", "Organizer's notice"],
+    majors: ["Data Science", "Computer Science", "Economics"],
+  },
+  {
+    id: "software-innovation-20th",
+    title: "20th National Collegiate Software Innovation Competition",
+    type: "AI Software Innovation",
+    format: "Hybrid",
+    location: "National final (live presentations)",
+    overview:
+      "Undergraduate and graduate teams build working software for AI-assisted learning, mobile devices, imaging, or health.",
+    keyDates: [
+      "Register & submit by: Jan 15, 2027, 18:00",
+      "National final: May 22–23",
+    ],
+    recognition:
+      "Organized by the Alliance of Demonstration Software Schools. Free entry, with regional selection and live presentations at the national final.",
+    moreInfo: ["University notice", "Competition website"],
+    majors: ["Computer Science", "Data Science", "Interactive Media Arts"],
+  },
+  {
+    id: "immc-greater-china-winter",
+    title: "IMMC: Greater China Winter Round",
+    type: "Secondary School Math Modeling",
+    format: "Online",
+    location: "Online",
+    overview:
+      "Separate junior and senior secondary divisions. A teacher registers each team. Students submit a modeling paper on a set or self-chosen problem.",
+    keyDates: [
+      "Register by: Jan 28, 2027",
+      "Winter round: Jan 28, 20:00 – Feb 1, 20:00",
+      "Greater China international round: Mar 3–8",
+    ],
+    recognition:
+      "Qualifying teams can advance and may present in Hong Kong. The entry guide lists a US$100 team fee.",
+    moreInfo: ["Organizer's notice", "Entry guide"],
+    majors: ["Mathematics", "Data Science"],
+    note: "Topic relevance; secondary-school divisions.",
+  },
+  {
+    id: "comap-mcm-icm-2027",
+    title: "COMAP MCM/ICM 2027",
+    type: "International Math Modeling",
+    format: "Online",
+    location: "Online",
+    overview:
+      "Teams of up to three from the same school are eligible at undergraduate level or below. An adviser registers the team, which submits its paper online.",
+    keyDates: [
+      "Register by: Jan 29, 2027, 04:00",
+      "Contest: Jan 29, 06:00 – Feb 2, 09:00",
+      "Final upload due: Feb 2, 10:00",
+    ],
+    recognition:
+      "COMAP's international team contest develops modeling, data analysis, and research writing skills. US$100 per team.",
+    moreInfo: ["Official rules"],
+    majors: ["Mathematics", "Data Science", "Economics", "Computer Science"],
+  },
+  {
+    id: "technovation-2026-2027",
+    title: "Technovation Challenge 2026–2027",
+    type: "Youth Tech Entrepreneurship",
+    format: "Online",
+    location: "Online",
+    overview:
+      "Participants aged 8–18 work in teams to build an app or AI prototype for a community problem. Girls and Mixed tracks are available.",
+    keyDates: [
+      "Register by: Mar 12, 2027, 07:59",
+      "Submit by: May 6, 08:00",
+    ],
+    recognition:
+      "Free global program with awards in both tracks. Teams gain product development and presentation experience.",
+    moreInfo: ["Official registration", "Official timeline"],
+    majors: ["Computer Science", "Interactive Media Arts", "Interactive Media and Business"],
+    note: "Topic relevance; ages 8–18.",
+  },
+  {
+    id: "semicon-china-2027",
+    title: "SEMICON China 2027",
+    type: "Semiconductor Trade Show",
+    format: "In person",
+    location: "Shanghai New International Expo Centre",
+    overview:
+      "Explore semiconductor manufacturing equipment, materials, and supply chain exhibitors at the Shanghai New International Expo Centre.",
+    keyDates: [
+      "Exhibition: Mar 24–26, 2027",
+      "Visitor preregistration scheduled to open Dec 2026",
+    ],
+    recognition:
+      "Organized by SEMI and the China Electronics Chamber of Commerce. Meet suppliers and learn about chip manufacturing technologies.",
+    moreInfo: ["Exhibition overview", "Visitor registration"],
+    majors: ["Electrical and Systems Engineering", "Physics", "Business and Finance"],
+  },
+];

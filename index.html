@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming Tech Competitions &amp; Events</title>
+  <meta name="description" content="A filterable directory of upcoming tech competitions and events, sortable by university major." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Competition Discovery · Filter by Major</p>
+      <h1>Upcoming Tech Competitions &amp; Events</h1>
+      <p class="subtitle">December 2026 – March 2027 · Updated November 30, 2026</p>
+      <p class="note">All dates and times are in Beijing time (UTC+8). Entries are ordered by the next registration, submission, or event deadline.</p>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <div class="wrap">
+      <div class="filter-group">
+        <span class="filter-label">Filter by university major</span>
+        <div class="chips" id="major-chips" role="group" aria-label="Filter by major"></div>
+      </div>
+      <div class="filter-row">
+        <label class="field">
+          <span class="filter-label">Search</span>
+          <input type="search" id="search" placeholder="Search title, overview, or major…" />
+        </label>
+        <label class="field">
+          <span class="filter-label">Event type</span>
+          <select id="type-select"></select>
+        </label>
+      </div>
+      <div class="result-line">
+        <span id="count"></span>
+        <button id="reset" class="reset" type="button">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <ul class="cards" id="cards"></ul>
+    <p class="empty" id="empty" hidden>No events match your filters. Try clearing a major or widening the search.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Relevant-major tags reflect university majors and appear at the end of every event — click one to filter the list.</p>
+      <p>“More info” entries are organizer / registration labels taken from the source document; the PDF did not include URLs, so always confirm details with the organizer.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
