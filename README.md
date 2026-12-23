@@ -10,6 +10,7 @@ and the whole list can be filtered by major, event type, and free-text search.
 
 - **Filter by university major** — pick one or more majors (e.g. *Computer Science*, *Data Science*,
   *Interactive Media and Business*) to see only the events relevant to them.
+- **STEM-only toggle** — restrict the list and each event's major tags to STEM majors (on by default).
 - **Majors listed at the end of each event** — every card ends with clickable "Relevant majors" tags.
 - **Search** — free-text search across titles, overviews, types, and majors.
 - **Event-type filter** — narrow by hackathon, conference, math modeling, trade show, etc.

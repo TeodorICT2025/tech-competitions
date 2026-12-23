@@ -11,6 +11,15 @@ const MAJORS = [
   "Business and Finance",
 ];
 
+// Majors considered STEM. Used by the "STEM only" filter (on by default).
+const STEM_MAJORS = [
+  "Computer Science",
+  "Data Science",
+  "Electrical and Systems Engineering",
+  "Mathematics",
+  "Physics",
+];
+
 // Competition and event records. "majors" lists the majors that may be interested in each event.
 const COMPETITIONS = [
   {

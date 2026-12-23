@@ -5,11 +5,13 @@
     majors: new Set(),
     type: "all",
     query: "",
+    stemOnly: true,
   };
 
   const majorChips = document.getElementById("major-chips");
   const typeSelect = document.getElementById("type-select");
   const searchInput = document.getElementById("search");
+  const stemToggle = document.getElementById("stem-only");
   const cards = document.getElementById("cards");
   const empty = document.getElementById("empty");
   const count = document.getElementById("count");
@@ -20,7 +22,10 @@
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
     );
 
+  const visibleMajors = () => (state.stemOnly ? STEM_MAJORS : MAJORS);
+
   function renderMajorChips() {
+    majorChips.innerHTML = "";
     const all = document.createElement("button");
     all.type = "button";
     all.className = "chip";
@@ -28,7 +33,7 @@
     all.textContent = "All majors";
     majorChips.appendChild(all);
 
-    for (const m of MAJORS) {
+    for (const m of visibleMajors()) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "chip";
@@ -71,7 +76,10 @@
   }
 
   function cardHTML(c) {
-    const majorTags = c.majors
+    const shownMajors = state.stemOnly
+      ? c.majors.filter((m) => STEM_MAJORS.includes(m))
+      : c.majors;
+    const majorTags = shownMajors
       .map((m) => `<button type="button" class="tag" data-major="${esc(m)}">${esc(m)}</button>`)
       .join("");
     const dates = c.keyDates.map((d) => `<li>${esc(d)}</li>`).join("");
@@ -141,8 +149,11 @@
     state.majors.clear();
     state.type = "all";
     state.query = "";
+    state.stemOnly = true;
+    stemToggle.checked = true;
     typeSelect.value = "all";
     searchInput.value = "";
+    renderMajorChips();
     render();
   }
 
@@ -163,6 +174,17 @@
 
   searchInput.addEventListener("input", () => {
     state.query = searchInput.value.trim();
+    render();
+  });
+
+  stemToggle.addEventListener("change", () => {
+    state.stemOnly = stemToggle.checked;
+    if (state.stemOnly) {
+      for (const m of [...state.majors]) {
+        if (!STEM_MAJORS.includes(m)) state.majors.delete(m);
+      }
+    }
+    renderMajorChips();
     render();
   });
 
