@@ -26,12 +26,12 @@ python -m http.server 8080
 
 ## Deploy to GitHub Pages
 
-1. Create a new repository on GitHub and push this folder's contents to the root of the `main` branch.
-2. Enable Pages: **Settings → Pages → Source → GitHub Actions** (a workflow is included in
-   [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)).
-3. The site will be published to `https://<user>.github.io/<repo>/`.
+1. Create a public repository named `tech-competitions` on GitHub.
+2. Push the contents of this folder to the `main` branch.
+3. In the repo: **Settings → Pages → Source → Deploy from a branch**, select `main` and `/(root)`, then **Save**.
+4. The site will be published to `https://<user>.github.io/tech-competitions/` (the first build takes a minute or two).
 
-Alternatively, use **Settings → Pages → Deploy from a branch** and select `main` / `/(root)`.
+The included `.nojekyll` file keeps Jekyll from processing the plain HTML/CSS/JS.
 
 ## Editing the data
 
