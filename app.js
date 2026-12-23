@@ -39,6 +39,12 @@
       b.className = "chip";
       b.dataset.major = m;
       b.textContent = m;
+      if (STEM_MAJORS.includes(m)) {
+        const pill = document.createElement("span");
+        pill.className = "stem-pill";
+        pill.textContent = "STEM";
+        b.appendChild(pill);
+      }
       majorChips.appendChild(b);
     }
   }
@@ -82,6 +88,7 @@
     const majorTags = shownMajors
       .map((m) => `<button type="button" class="tag" data-major="${esc(m)}">${esc(m)}</button>`)
       .join("");
+    const isStem = c.majors.some((m) => STEM_MAJORS.includes(m));
     const dates = c.keyDates.map((d) => `<li>${esc(d)}</li>`).join("");
     const info = c.moreInfo.map((i) => `<span class="src">${esc(i)}</span>`).join(" · ");
 
@@ -92,6 +99,7 @@
           <div class="badges">
             <span class="badge badge-type">${esc(c.type)}</span>
             ${c.format ? `<span class="badge badge-format">${esc(c.format)}</span>` : ""}
+            ${isStem ? `<span class="badge badge-stem">STEM</span>` : ""}
           </div>
         </header>
         ${c.location ? `<p class="loc">📍 ${esc(c.location)}</p>` : ""}
