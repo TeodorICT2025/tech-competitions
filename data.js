@@ -26,8 +26,14 @@ const TAGS = [
   "Entrepreneurship",
 ];
 
-// Competition and event records. "majors" lists the majors that may be interested in each event;
-// "tags" lists the category tags used by the tag filter.
+// The three main interfaces. Every event belongs to exactly one category.
+const CATEGORIES = ["Competitions", "Conferences", "Other Events"];
+
+// Delivery formats used by the format filter.
+const FORMATS = ["Online", "Hybrid", "In person"];
+
+// Competition and event records. "category" places the event in one of the three
+// interfaces; "majors" lists majors that may be interested; "tags" are category tags.
 const COMPETITIONS = [
   {
     id: "zhihu-hackathon-s3",
@@ -35,6 +41,7 @@ const COMPETITIONS = [
     type: "AI Hackathon",
     format: "Hybrid",
     location: "Build online · Final in Shenzhen",
+    category: "Other Events",
     tags: ["Hackathon", "AI", "Software", "Entrepreneurship"],
     overview:
       "Young developers enter solo or in teams of up to five. Build a working AI product for knowledge discovery, interactive companions, or international markets.",
@@ -55,6 +62,7 @@ const COMPETITIONS = [
     type: "AI App Development",
     format: "Online",
     location: "Remote (finalists test on real hardware)",
+    category: "Other Events",
     tags: ["Hackathon", "AI", "Hardware"],
     overview:
       "Enter solo or as a team to build a Skill for an AI NAS. No device purchase is needed. Finalists can test remotely on real hardware.",
@@ -74,6 +82,7 @@ const COMPETITIONS = [
     type: "Chip Design Conference",
     format: "Hybrid",
     location: "Online or Shanghai Jiao Tong University",
+    category: "Conferences",
     tags: ["Conference / Expo", "Hardware", "AI"],
     overview:
       "Attend online or at Shanghai Jiao Tong University. Topics include multicore systems-on-chip, chiplets, and embedded AI.",
@@ -89,6 +98,7 @@ const COMPETITIONS = [
     type: "AI Video Creation",
     format: "Online",
     location: "Online",
+    category: "Competitions",
     tags: ["AI", "Creative / Media", "Competition"],
     overview:
       "Make a 30-second to 5-minute video with at least 70% Qwen-generated content. Post it with the required hashtags and submit the link. Open to students and other creators.",
@@ -104,6 +114,7 @@ const COMPETITIONS = [
     type: "AI for Social Good",
     format: "In person",
     location: "Minhang, Shanghai",
+    category: "Other Events",
     tags: ["Hackathon", "AI", "Social Impact"],
     overview:
       "Build AI prototypes for elder care, accessibility, or the environment. Suited to participants in tech, product, design, and social impact.",
@@ -123,6 +134,7 @@ const COMPETITIONS = [
     type: "Programming, Electronics & AI",
     format: "In person",
     location: "Provincial rounds",
+    category: "Competitions",
     tags: ["Competition", "Software", "Hardware", "AI"],
     overview:
       "University students compete in software, electronics, AI, HarmonyOS app development, or digital technology innovation.",
@@ -142,6 +154,7 @@ const COMPETITIONS = [
     type: "Data Analysis & Applications",
     format: "Hybrid",
     location: "Regional; finals at Zhengzhou University",
+    category: "Competitions",
     tags: ["Competition", "Data Science"],
     overview:
       "University teams tackle problems set by companies or government agencies and submit their data processing, analysis, and application work.",
@@ -161,6 +174,7 @@ const COMPETITIONS = [
     type: "AI Software Innovation",
     format: "Hybrid",
     location: "National final (live presentations)",
+    category: "Competitions",
     tags: ["Competition", "Software", "AI"],
     overview:
       "Undergraduate and graduate teams build working software for AI-assisted learning, mobile devices, imaging, or health.",
@@ -179,6 +193,7 @@ const COMPETITIONS = [
     type: "Secondary School Math Modeling",
     format: "Online",
     location: "Online",
+    category: "Competitions",
     tags: ["Competition", "Math Modeling"],
     overview:
       "Separate junior and senior secondary divisions. A teacher registers each team. Students submit a modeling paper on a set or self-chosen problem.",
@@ -199,6 +214,7 @@ const COMPETITIONS = [
     type: "International Math Modeling",
     format: "Online",
     location: "Online",
+    category: "Competitions",
     tags: ["Competition", "Math Modeling", "Data Science"],
     overview:
       "Teams of up to three from the same school are eligible at undergraduate level or below. An adviser registers the team, which submits its paper online.",
@@ -218,6 +234,7 @@ const COMPETITIONS = [
     type: "Youth Tech Entrepreneurship",
     format: "Online",
     location: "Online",
+    category: "Competitions",
     tags: ["Entrepreneurship", "AI", "Software", "Social Impact"],
     overview:
       "Participants aged 8–18 work in teams to build an app or AI prototype for a community problem. Girls and Mixed tracks are available.",
@@ -237,6 +254,7 @@ const COMPETITIONS = [
     type: "Semiconductor Trade Show",
     format: "In person",
     location: "Shanghai New International Expo Centre",
+    category: "Conferences",
     tags: ["Conference / Expo", "Hardware"],
     overview:
       "Explore semiconductor manufacturing equipment, materials, and supply chain exhibitors at the Shanghai New International Expo Centre.",
@@ -248,5 +266,85 @@ const COMPETITIONS = [
       "Organized by SEMI and the China Electronics Chamber of Commerce. Meet suppliers and learn about chip manufacturing technologies.",
     moreInfo: ["Exhibition overview", "Visitor registration"],
     majors: ["Electrical and Systems Engineering", "Physics", "Business and Finance"],
+  },
+  {
+    id: "idcs-2027",
+    title: "International Data Center Summit (IDCS) 2027",
+    type: "Industry Summit",
+    format: "In person",
+    location: "Shanghai, China",
+    category: "Conferences",
+    tags: ["Conference / Expo", "Hardware", "AI"],
+    overview:
+      "Data-center and intelligent-computing infrastructure summit in Shanghai, focused on intelligent computing foundations, green innovation, and global connectivity.",
+    keyDates: ["Summit: Jan 20–21, 2027", "Location: Shanghai"],
+    recognition:
+      "Industry summit for data-center and computing-infrastructure professionals and researchers.",
+    moreInfo: ["Event announcement"],
+    majors: ["Electrical and Systems Engineering", "Computer Science", "Data Science"],
+  },
+  {
+    id: "horizon-ai-2027",
+    title: "Horizon AI Hackathon 2027",
+    type: "AI Hackathon",
+    format: "In person",
+    location: "Lakeside Expo Center, University of Miami",
+    category: "Other Events",
+    tags: ["Hackathon", "AI", "Social Impact"],
+    overview:
+      "Two-day innovation marathon where students ideate, design, and build AI-powered solutions with meaningful societal impact.",
+    keyDates: ["Hackathon: Feb 6–7, 2027"],
+    recognition:
+      "Hosted with the University of Miami College of Engineering and Business School; encourages interdisciplinary teamwork.",
+    moreInfo: ["Event page"],
+    majors: ["Computer Science", "Data Science", "Interactive Media and Business"],
+  },
+  {
+    id: "sprint-ise-2027",
+    title: "The SPRINT @ ISE 2027",
+    type: "AI Innovation Sprint",
+    format: "In person",
+    location: "ISE 2027, Barcelona",
+    category: "Other Events",
+    tags: ["Hackathon", "AI", "Creative / Media"],
+    overview:
+      "A four-hour, hands-on hackathon-style innovation experience using AI tools to turn ideas into prototypes and workflows for real 'Catalyst Challenges'. No developer or AI expertise needed.",
+    keyDates: ["Sprint: Feb 2, 2027"],
+    recognition:
+      "Part of ISE (Integrated Systems Europe) 2027; open to people from diverse backgrounds.",
+    moreInfo: ["Event page"],
+    majors: ["Computer Science", "Data Science", "Interactive Media Arts", "Interactive Media and Business"],
+  },
+  {
+    id: "icpc-europe-2027",
+    title: "ICPC Europe Championship 2027",
+    type: "Programming Competition",
+    format: "In person",
+    location: "Eindhoven University of Technology",
+    category: "Competitions",
+    tags: ["Competition", "Software"],
+    overview:
+      "Collegiate programming championship: teams of three solve a demanding set of algorithmic problems over five hours, with the top teams advancing to the ICPC World Finals.",
+    keyDates: ["Championship: Feb 12–14, 2027"],
+    recognition:
+      "One of the oldest and largest collegiate programming contests; advancing teams reach the World Finals.",
+    moreInfo: ["Official site"],
+    majors: ["Computer Science", "Mathematics"],
+  },
+  {
+    id: "usc-bigdata-health-2027",
+    title: "USC Big Data Health Science Student Case Competition 2027",
+    type: "Data Science Case Competition",
+    format: "Online",
+    location: "Virtual",
+    category: "Competitions",
+    tags: ["Competition", "Data Science"],
+    overview:
+      "Graduate and senior undergraduate teams analyze big healthcare datasets, building models and communicating results.",
+    keyDates: ["Held virtually ahead of the February conference"],
+    recognition:
+      "Hands-on experience in analytics, teamwork, communication, and model building.",
+    moreInfo: ["Competition page"],
+    majors: ["Data Science", "Computer Science"],
   },
 ];
