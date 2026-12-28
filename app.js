@@ -3,17 +3,14 @@
 
   const state = {
     category: "Competitions",
-    tags: new Set(),
     majors: new Set(),
+    tags: new Set(),
     formats: new Set(),
     type: "all",
     query: "",
   };
 
   const tabs = document.getElementById("tabs");
-  const tagChips = document.getElementById("tag-chips");
-  const majorChips = document.getElementById("major-chips");
-  const formatChips = document.getElementById("format-chips");
   const typeSelect = document.getElementById("type-select");
   const searchInput = document.getElementById("search");
   const cards = document.getElementById("cards");
@@ -21,10 +18,18 @@
   const count = document.getElementById("count");
   const resetBtn = document.getElementById("reset");
 
+  const dropdowns = {};
+
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
     );
+
+  const optionsFor = (kind) =>
+    kind === "major" ? MAJORS : kind === "tag" ? TAGS : kind === "format" ? FORMATS : [];
+
+  const setFor = (kind) =>
+    kind === "major" ? state.majors : kind === "tag" ? state.tags : kind === "format" ? state.formats : null;
 
   function renderTabs() {
     tabs.innerHTML = "";
@@ -39,22 +44,70 @@
     }
   }
 
-  function buildChips(container, list, kind, allLabel) {
-    container.innerHTML = "";
-    const all = document.createElement("button");
-    all.type = "button";
-    all.className = "chip";
-    all.dataset[kind] = "all";
-    all.textContent = allLabel;
-    container.appendChild(all);
+  function buildDropdown(container, kind, label) {
+    const dd = document.createElement("div");
+    dd.className = "dd";
 
-    for (const item of list) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip";
-      b.dataset[kind] = item;
-      b.textContent = item;
-      container.appendChild(b);
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "dd-toggle";
+    toggle.innerHTML =
+      `<span class="dd-label">${esc(label)}</span>` +
+      `<span class="dd-count" hidden></span>` +
+      `<span class="dd-caret">▾</span>`;
+
+    const menu = document.createElement("div");
+    menu.className = "dd-menu";
+    menu.hidden = true;
+
+    dd.appendChild(toggle);
+    dd.appendChild(menu);
+    container.appendChild(dd);
+
+    dropdowns[kind] = { toggle, menu, countEl: toggle.querySelector(".dd-count") };
+
+    toggle.addEventListener("click", () => {
+      const willOpen = menu.hidden;
+      closeAllMenus();
+      if (willOpen) {
+        renderMenu(kind);
+        menu.hidden = false;
+        toggle.classList.add("open");
+      }
+    });
+
+    menu.addEventListener("change", (e) => {
+      const cb = e.target;
+      if (cb && cb.type === "checkbox") {
+        const set = setFor(kind);
+        if (cb.checked) set.add(cb.value);
+        else set.delete(cb.value);
+        render();
+      }
+    });
+  }
+
+  function renderMenu(kind) {
+    const rec = dropdowns[kind];
+    const set = setFor(kind);
+    rec.menu.innerHTML = "";
+    for (const opt of optionsFor(kind)) {
+      const lab = document.createElement("label");
+      lab.className = "dd-option";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.value = opt;
+      cb.checked = set.has(opt);
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(opt));
+      rec.menu.appendChild(lab);
+    }
+  }
+
+  function closeAllMenus() {
+    for (const k in dropdowns) {
+      dropdowns[k].menu.hidden = true;
+      dropdowns[k].toggle.classList.remove("open");
     }
   }
 
@@ -144,14 +197,6 @@
       </li>`;
   }
 
-  function syncChips(container, kind, set) {
-    [...container.querySelectorAll(".chip")].forEach((b) => {
-      const active = b.dataset[kind] === "all" ? set.size === 0 : set.has(b.dataset[kind]);
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-pressed", String(active));
-    });
-  }
-
   function render() {
     const list = COMPETITIONS.filter(matches);
     const total = COMPETITIONS.filter((c) => c.category === state.category).length;
@@ -159,38 +204,26 @@
     empty.hidden = list.length > 0;
     count.textContent =
       list.length === total
-        ? `Showing all ${total} in ${state.category}`
-        : `Showing ${list.length} of ${total} in ${state.category}`;
+        ? `Showing all ${total}`
+        : `Showing ${list.length} of ${total}`;
 
     [...tabs.querySelectorAll(".tab")].forEach((b) => {
       b.classList.toggle("active", b.dataset.category === state.category);
       b.setAttribute("aria-selected", String(b.dataset.category === state.category));
     });
 
-    syncChips(tagChips, "tag", state.tags);
-    syncChips(majorChips, "major", state.majors);
-    syncChips(formatChips, "format", state.formats);
-  }
-
-  function toggleFilter(kind, value) {
-    let set;
-    if (kind === "tag") set = state.tags;
-    else if (kind === "major") set = state.majors;
-    else if (kind === "format") set = state.formats;
-
-    if (value === "all") {
-      set.clear();
-    } else if (set.has(value)) {
-      set.delete(value);
-    } else {
-      set.add(value);
+    for (const kind in dropdowns) {
+      const rec = dropdowns[kind];
+      const n = setFor(kind).size;
+      rec.countEl.hidden = n === 0;
+      rec.countEl.textContent = n;
+      rec.toggle.classList.toggle("active", n > 0);
     }
-    render();
   }
 
   function resetAll() {
-    state.tags.clear();
     state.majors.clear();
+    state.tags.clear();
     state.formats.clear();
     state.type = "all";
     state.query = "";
@@ -198,6 +231,10 @@
     searchInput.value = "";
     render();
   }
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".dd")) closeAllMenus();
+  });
 
   tabs.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-category]");
@@ -207,26 +244,16 @@
     }
   });
 
-  tagChips.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-tag]");
-    if (b) toggleFilter("tag", b.dataset.tag);
-  });
-
-  majorChips.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-major]");
-    if (b) toggleFilter("major", b.dataset.major);
-  });
-
-  formatChips.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-format]");
-    if (b) toggleFilter("format", b.dataset.format);
-  });
-
   cards.addEventListener("click", (e) => {
     const t = e.target.closest("button[data-tag]");
     const m = e.target.closest("button[data-major]");
-    if (t) toggleFilter("tag", t.dataset.tag);
-    else if (m) toggleFilter("major", m.dataset.major);
+    if (t) {
+      state.tags.add(t.dataset.tag);
+      render();
+    } else if (m) {
+      state.majors.add(m.dataset.major);
+      render();
+    }
   });
 
   typeSelect.addEventListener("change", () => {
@@ -242,9 +269,9 @@
   resetBtn.addEventListener("click", resetAll);
 
   renderTabs();
-  buildChips(tagChips, TAGS, "tag", "All tags");
-  buildChips(majorChips, MAJORS, "major", "All majors");
-  buildChips(formatChips, FORMATS, "format", "All formats");
+  buildDropdown(document.getElementById("dd-major"), "major", "Majors");
+  buildDropdown(document.getElementById("dd-tag"), "tag", "Tags");
+  buildDropdown(document.getElementById("dd-format"), "format", "Format");
   renderTypes();
   render();
 })();

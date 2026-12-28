@@ -25,31 +25,14 @@
 
   <section class="filters" aria-label="Filters">
     <div class="wrap">
-      <div class="filter-group">
-        <span class="filter-label">Filter by tag</span>
-        <div class="chips" id="tag-chips" role="group" aria-label="Filter by tag"></div>
-      </div>
-      <div class="filter-group">
-        <span class="filter-label">Filter by university major</span>
-        <div class="chips" id="major-chips" role="group" aria-label="Filter by major"></div>
-      </div>
-      <div class="filter-group">
-        <span class="filter-label">Format</span>
-        <div class="chips" id="format-chips" role="group" aria-label="Filter by format"></div>
-      </div>
-      <div class="filter-row">
-        <label class="field">
-          <span class="filter-label">Search</span>
-          <input type="search" id="search" placeholder="Search title, overview, or major…" />
-        </label>
-        <label class="field">
-          <span class="filter-label">Event type</span>
-          <select id="type-select"></select>
-        </label>
-      </div>
-      <div class="result-line">
-        <span id="count"></span>
-        <button id="reset" class="reset" type="button">Reset filters</button>
+      <div class="filterbar">
+        <div class="dd" id="dd-major"></div>
+        <div class="dd" id="dd-tag"></div>
+        <div class="dd" id="dd-format"></div>
+        <select id="type-select" class="type-select" aria-label="Event type"></select>
+        <input type="search" id="search" class="search" placeholder="Search…" aria-label="Search" />
+        <span id="count" class="count"></span>
+        <button id="reset" class="reset" type="button">Reset</button>
       </div>
     </div>
   </section>
