@@ -164,6 +164,9 @@
       .join("");
     const dates = c.keyDates.map((d) => `<li>${esc(d)}</li>`).join("");
     const info = c.moreInfo.map((i) => `<span class="src">${esc(i)}</span>`).join(" · ");
+    const link = c.url
+      ? `<a class="src link" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>`
+      : "";
 
     return `
       <li class="card">
@@ -184,7 +187,7 @@
           <div class="block">
             <h3>Recognition &amp; benefits</h3>
             <p>${esc(c.recognition)}</p>
-            <p class="more"><span class="muted">More info:</span> ${info}</p>
+            <p class="more"><span class="muted">More info:</span> ${info}${link ? ` · ${link}` : ""}</p>
           </div>
         </div>
         <footer class="card-foot">

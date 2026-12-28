@@ -409,6 +409,14 @@ main.wrap {
   font-weight: 500;
 }
 
+.src.link {
+  text-decoration: none;
+}
+
+.src.link:hover {
+  text-decoration: underline;
+}
+
 /* Card footer: relevant majors */
 .card-foot {
   margin-top: auto;
