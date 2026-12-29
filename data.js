@@ -37,6 +37,7 @@ const FORMATS = ["Online", "Hybrid", "In person"];
 const COMPETITIONS = [
   {
     id: "zhihu-hackathon-s3",
+    sortDate: "2026-12-05",
     title: "Zhihu Hackathon S3: Greater Bay Area AI Hackathon",
     type: "AI Hackathon",
     format: "Hybrid",
@@ -58,6 +59,7 @@ const COMPETITIONS = [
   },
   {
     id: "ugreen-ai-nas-hackathon",
+    sortDate: "2026-12-07",
     title: "UGREEN AI NAS Hackathon",
     type: "AI App Development",
     format: "Online",
@@ -78,6 +80,7 @@ const COMPETITIONS = [
   },
   {
     id: "ieee-mcsoc-2026",
+    sortDate: "2026-12-14",
     title: "IEEE MCSoC 2026",
     type: "Chip Design Conference",
     format: "Hybrid",
@@ -94,6 +97,7 @@ const COMPETITIONS = [
   },
   {
     id: "qwen-aigc-track",
+    sortDate: "2026-12-24",
     title: "Qwen AI Creation Contest: AIGC Track",
     type: "AI Video Creation",
     format: "Online",
@@ -110,6 +114,7 @@ const COMPETITIONS = [
   },
   {
     id: "ai-for-good-fall",
+    sortDate: "2026-12-18",
     title: "2026 AI For Good Hackathon: Fall Edition",
     type: "AI for Social Good",
     format: "In person",
@@ -130,6 +135,7 @@ const COMPETITIONS = [
   },
   {
     id: "lanqiao-cup-18th",
+    sortDate: "2027-04-26",
     title: "18th Lanqiao Cup National Collegiate Software and IT Competition",
     type: "Programming, Electronics & AI",
     format: "In person",
@@ -150,6 +156,7 @@ const COMPETITIONS = [
   },
   {
     id: "data-elements-4th",
+    sortDate: "2027-04-15",
     title: "4th Collegiate Data Elements Skills Competition",
     type: "Data Analysis & Applications",
     format: "Hybrid",
@@ -170,6 +177,7 @@ const COMPETITIONS = [
   },
   {
     id: "software-innovation-20th",
+    sortDate: "2027-01-15",
     title: "20th National Collegiate Software Innovation Competition",
     type: "AI Software Innovation",
     format: "Hybrid",
@@ -189,6 +197,7 @@ const COMPETITIONS = [
   },
   {
     id: "immc-greater-china-winter",
+    sortDate: "2027-01-28",
     title: "IMMC: Greater China Winter Round",
     type: "Secondary School Math Modeling",
     format: "Online",
@@ -210,6 +219,7 @@ const COMPETITIONS = [
   },
   {
     id: "comap-mcm-icm-2027",
+    sortDate: "2027-01-29",
     title: "COMAP MCM/ICM 2027",
     type: "International Math Modeling",
     format: "Online",
@@ -230,6 +240,7 @@ const COMPETITIONS = [
   },
   {
     id: "technovation-2026-2027",
+    sortDate: "2027-03-12",
     title: "Technovation Challenge 2026–2027",
     type: "Youth Tech Entrepreneurship",
     format: "Online",
@@ -250,6 +261,7 @@ const COMPETITIONS = [
   },
   {
     id: "semicon-china-2027",
+    sortDate: "2027-03-24",
     title: "SEMICON China 2027",
     type: "Semiconductor Trade Show",
     format: "In person",
@@ -269,6 +281,7 @@ const COMPETITIONS = [
   },
   {
     id: "idcs-2027",
+    sortDate: "2027-01-20",
     title: "International Data Center Summit (IDCS) 2027",
     type: "Industry Summit",
     format: "In person",
@@ -285,6 +298,7 @@ const COMPETITIONS = [
   },
   {
     id: "horizon-ai-2027",
+    sortDate: "2027-02-06",
     title: "Horizon AI Hackathon 2027",
     type: "AI Hackathon",
     format: "In person",
@@ -301,6 +315,7 @@ const COMPETITIONS = [
   },
   {
     id: "sprint-ise-2027",
+    sortDate: "2027-02-02",
     title: "The SPRINT @ ISE 2027",
     type: "AI Innovation Sprint",
     format: "In person",
@@ -317,6 +332,7 @@ const COMPETITIONS = [
   },
   {
     id: "icpc-europe-2027",
+    sortDate: "2027-02-12",
     title: "ICPC Europe Championship 2027",
     type: "Programming Competition",
     format: "In person",
@@ -333,6 +349,7 @@ const COMPETITIONS = [
   },
   {
     id: "usc-bigdata-health-2027",
+    sortDate: "2027-02-01",
     title: "USC Big Data Health Science Student Case Competition 2027",
     type: "Data Science Case Competition",
     format: "Online",
@@ -349,6 +366,7 @@ const COMPETITIONS = [
   },
   {
     id: "aaai-27",
+    sortDate: "2027-02-16",
     title: "AAAI-27: 41st AAAI Conference on Artificial Intelligence",
     type: "AI Conference",
     format: "In person",
@@ -366,6 +384,7 @@ const COMPETITIONS = [
   },
   {
     id: "cvpr-2027",
+    sortDate: "2027-06-20",
     title: "IEEE/CVF CVPR 2027",
     type: "Computer Vision Conference",
     format: "In person",
@@ -383,6 +402,7 @@ const COMPETITIONS = [
   },
   {
     id: "jcsds-2027",
+    sortDate: "2027-07-10",
     title: "5th Joint Conference on Statistics and Data Science (JCSDS 2027)",
     type: "Statistics & Data Science Conference",
     format: "In person",
@@ -400,6 +420,7 @@ const COMPETITIONS = [
   },
   {
     id: "hlf-2027",
+    sortDate: "2027-09-12",
     title: "14th Heidelberg Laureate Forum (HLF 2027)",
     type: "Math & Computer Science Forum",
     format: "In person",
@@ -416,6 +437,7 @@ const COMPETITIONS = [
   },
   {
     id: "iecon-2027",
+    sortDate: "2027-10-14",
     title: "IECON 2027 (IEEE Industrial Electronics Society)",
     type: "Industrial Electronics Conference",
     format: "In person",
@@ -432,6 +454,7 @@ const COMPETITIONS = [
   },
   {
     id: "tdli-inpac-winter-school-2027",
+    sortDate: "2027-01-20",
     title: "Joint TDLI & INPAC Winter School in Particle Physics 2027",
     type: "Academic Winter School",
     format: "In person",
@@ -452,6 +475,7 @@ const COMPETITIONS = [
   },
   {
     id: "auto-overseas-localization-seminar-2027",
+    sortDate: "2027-01-25",
     title: "Auto Overseas Localization Seminar · Europe Station",
     type: "Business Seminar",
     format: "In person",
@@ -468,6 +492,7 @@ const COMPETITIONS = [
   },
   {
     id: "tedx-wukang-road-2027",
+    sortDate: "2027-01-30",
     title: "TEDxWukang Rd",
     type: "TEDx Event",
     format: "In person",
@@ -484,6 +509,7 @@ const COMPETITIONS = [
   },
   {
     id: "answer-show-2027",
+    sortDate: "2027-01-28",
     title: "2027 Answer Show (Observer Network Annual Forum)",
     type: "Annual Forum",
     format: "In person",
@@ -501,6 +527,7 @@ const COMPETITIONS = [
   },
   {
     id: "tedx-fuxing-park-play-2027",
+    sortDate: "2027-02-06",
     title: "TEDxFuxing Park Play",
     type: "TEDx Event",
     format: "In person",

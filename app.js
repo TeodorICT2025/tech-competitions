@@ -201,7 +201,9 @@
   }
 
   function render() {
-    const list = COMPETITIONS.filter(matches);
+    const list = COMPETITIONS
+      .filter(matches)
+      .sort((a, b) => (a.sortDate || "9999").localeCompare(b.sortDate || "9999"));
     const total = COMPETITIONS.filter((c) => c.category === state.category).length;
     cards.innerHTML = list.map(cardHTML).join("");
     empty.hidden = list.length > 0;
