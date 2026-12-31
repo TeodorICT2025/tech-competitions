@@ -6,6 +6,8 @@ and the whole list can be filtered by major, event type, and free-text search.
 
 ![license: MIT](https://img.shields.io/badge/license-MIT-blue)
 
+https://teodorict2025.github.io/tech-competitions/
+
 ## Features
 
 - **Filter by university major** — pick one or more majors (e.g. *Computer Science*, *Data Science*,
