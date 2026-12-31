@@ -51,6 +51,7 @@
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "dd-toggle";
+    toggle.setAttribute("aria-expanded", "false");
     toggle.innerHTML =
       `<span class="dd-label">${esc(label)}</span>` +
       `<span class="dd-count" hidden></span>` +
@@ -72,7 +73,11 @@
       if (willOpen) {
         renderMenu(kind);
         menu.hidden = false;
+        menu.style.left = "0px";
+        const overflow = menu.getBoundingClientRect().right - document.documentElement.clientWidth + 12;
+        if (overflow > 0) menu.style.left = -overflow + "px";
         toggle.classList.add("open");
+        toggle.setAttribute("aria-expanded", "true");
       }
     });
 
@@ -108,6 +113,7 @@
     for (const k in dropdowns) {
       dropdowns[k].menu.hidden = true;
       dropdowns[k].toggle.classList.remove("open");
+      dropdowns[k].toggle.setAttribute("aria-expanded", "false");
     }
   }
 
@@ -145,7 +151,7 @@
     if (state.query) {
       const q = state.query.toLowerCase();
       const hay = (
-        c.title + " " + c.overview + " " + c.type + " " +
+        c.title + " " + c.overview + " " + c.type + " " + (c.eligibility || "") + " " +
         c.majors.join(" ") + " " + c.tags.join(" ")
       ).toLowerCase();
       if (!hay.includes(q)) {
@@ -163,10 +169,22 @@
       .map((m) => `<button type="button" class="tag" data-major="${esc(m)}">${esc(m)}</button>`)
       .join("");
     const dates = c.keyDates.map((d) => `<li>${esc(d)}</li>`).join("");
-    const info = c.moreInfo.map((i) => `<span class="src">${esc(i)}</span>`).join(" · ");
-    const link = c.url
-      ? `<a class="src link" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>`
-      : "";
+    const sourceLink = (label, url) =>
+      `<a class="src link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+    const sources = c.moreInfo.map((item) =>
+      typeof item === "string" ? `<span class="src">${esc(item)}</span>` : sourceLink(item.label, item.url)
+    );
+    if (c.url) sources.unshift(sourceLink(c.urlLabel || "Official site", c.url));
+
+    const details = c.eligibility ? `
+      <details class="block">
+        <summary>Eligibility, cost &amp; ratings</summary>
+        <p><strong>Who can enter:</strong> ${esc(c.eligibility)}</p>
+        <p><strong>Cost:</strong> ${esc(c.cost)}</p>
+        <p><strong>Recognition:</strong> ${esc(c.rating)}</p>
+        ${c.difficulty ? `<p><strong>Technical difficulty:</strong> ${esc(c.difficulty)}</p>` : ""}
+        <p><strong>NYUSH participation:</strong> ${esc(c.nyush || "Not verified")}</p>
+      </details>` : "";
 
     return `
       <li class="card">
@@ -187,9 +205,10 @@
           <div class="block">
             <h3>Recognition &amp; benefits</h3>
             <p>${esc(c.recognition)}</p>
-            <p class="more"><span class="muted">More info:</span> ${info}${link ? ` · ${link}` : ""}</p>
+            <p class="more"><span class="muted">More info:</span> ${sources.join(" · ")}</p>
           </div>
         </div>
+        ${details}
         <footer class="card-foot">
           <span class="majors-label">Tags</span>
           <div class="tags">${catTags}</div>
@@ -237,6 +256,15 @@
     render();
   }
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = document.querySelector(".dd-toggle.open");
+    if (open) {
+      closeAllMenus();
+      open.focus();
+    }
+  });
+
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".dd")) closeAllMenus();
   });
@@ -272,6 +300,11 @@
   });
 
   resetBtn.addEventListener("click", resetAll);
+
+  document.getElementById("archive").innerHTML = ARCHIVE.slice()
+    .sort((a, b) => b.sortDate.localeCompare(a.sortDate))
+    .map((c) => `<li>${esc(c.sortDate)} · <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)} ↗</a></li>`)
+    .join("");
 
   renderTabs();
   buildDropdown(document.getElementById("dd-major"), "major", "Majors");
