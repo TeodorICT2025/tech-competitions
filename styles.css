@@ -203,6 +203,7 @@ body {
   top: calc(100% + 6px);
   left: 0;
   min-width: 220px;
+  max-width: calc(100vw - 32px);
   max-height: 300px;
   overflow: auto;
   padding: 8px;
@@ -286,11 +287,12 @@ main.wrap {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: 20px;
 }
 
 .card {
+  overflow-wrap: anywhere;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -481,6 +483,21 @@ main.wrap {
   text-align: center;
   color: var(--muted);
   padding: 48px 0;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+#archive {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.type-select {
+  max-width: 100%;
 }
 
 /* Footer */
